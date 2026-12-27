@@ -563,6 +563,7 @@
         </div>
 
         <form class="rv" novalidate aria-label="询价表单">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
           <h3>留下需求，我们回电</h3>
           <p class="hint">留下手机号，我们一个工作日内回电；也可以直接拨打 199 6397 9388（微信同号）。</p>
           <div class="field-row">
@@ -579,7 +580,7 @@
           </div>
           <div class="field"><label for="f-msg">场地与面积（选填）</label><textarea id="f-msg" name="msg" placeholder="例如：学校走廊，约 300 平，想要浅灰色，要不要补胶水"></textarea></div>
           <button class="btn btn-navy" type="submit">提交需求</button>
-          <p class="note" id="formNote" aria-live="polite">填写称呼和手机号后点「提交需求」，内容会整理好供你发给微信或来电时使用</p>
+          <p class="note" id="formNote" aria-live="polite">提交后我们会在一个工作日内回电；急事直接拨 199 6397 9388（微信同号）</p>
         </form>
       </div>
     </div>
@@ -670,6 +671,8 @@
   }
 
   var form = document.querySelector('form');
+  var formBtn = form.querySelector('button[type="submit"]');
+  var formSending = false;
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var name = document.getElementById('f-name'), tel = document.getElementById('f-tel'), need = document.getElementById('f-need');
@@ -681,18 +684,46 @@
       (name.value.trim() ? tel : name).focus();
       return;
     }
-    var text = '【询价】称呼：' + name.value.trim() + '\n手机：' + tel.value.trim() + '\n品类：' + need.value
-      + (city.value.trim() ? '\n城市：' + city.value.trim() : '')
-      + (msg.value.trim() ? '\n需求：' + msg.value.trim() : '');
-    function show(ok) {
-      note.textContent = ok
-        ? '需求已复制 ✓ 粘贴发到微信（199 6397 9388）或直接来电，我们一个工作日内回复。'
-        : '请直接拨打 199 6397 9388 或加微信（同号），把需求告诉我们。';
-      note.style.color = ok ? '#1c5b8f' : '#c0392b';
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(false); });
-    } else { show(false); }
+    if (formSending) return;
+    formSending = true;
+    var payload = {
+      '称呼': name.value.trim(), '手机': tel.value.trim(), '需求品类': need.value,
+      '收货城市': city.value.trim(), '场地与面积': msg.value.trim(), '来源': '万龙官网 wanlongfloor.com',
+      _subject: '万龙官网询价｜' + name.value.trim() + '｜' + need.value,
+      _template: 'table', _captcha: 'false', _honey: ''
+    };
+    var text = '【询价】称呼：' + payload['称呼'] + '\n手机：' + payload['手机'] + '\n品类：' + payload['需求品类']
+      + (payload['收货城市'] ? '\n城市：' + payload['收货城市'] : '')
+      + (payload['场地与面积'] ? '\n需求：' + payload['场地与面积'] : '');
+    note.textContent = '正在提交…';
+    note.style.color = '#5f6b7a';
+    if (formBtn) formBtn.disabled = true;
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 12000) : null;
+    var endpoint = ['https://formsubmit.co/ajax/', '17660582228', '@', '163.com'].join('');
+    fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || String(j.success) !== 'true') { throw new Error('not ok'); }
+      if (timer) clearTimeout(timer);
+      note.textContent = '已收到需求 ✓ 我们会在一个工作日内回电；急的话直接拨 199 6397 9388（微信同号）。';
+      note.style.color = '#1c5b8f';
+      form.reset();
+    }).catch(function () {
+      if (timer) clearTimeout(timer);
+      function show(ok) {
+        note.textContent = ok
+          ? '提交没有成功，已把你的需求复制好 ✓ 请粘贴发到微信 199 6397 9388 或直接来电。'
+          : '提交没有成功，请直接拨打 199 6397 9388 或加微信（同号）。';
+        note.style.color = '#c0392b';
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(false); });
+      } else { show(false); }
+    }).then(function () { formSending = false; if (formBtn) formBtn.disabled = false; });
   });
 </script>
 </body>
