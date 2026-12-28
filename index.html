@@ -102,6 +102,8 @@
   .sub a small{font-family:var(--num);font-size:10px;letter-spacing:.14em;color:#a4acc4}
   .sub a:hover{background:var(--blue);color:#fff}
   .sub a:hover small{color:rgba(255,255,255,.7)}
+  .sub a.all{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;color:var(--blue);font-weight:700}
+  .sub a.all small{color:var(--blue-l)}
   .nav-right{display:flex;align-items:center;gap:16px;flex-shrink:0}
   .nav-tel{display:flex;align-items:center;gap:9px}
   .nav-tel svg{width:20px;height:20px;stroke:var(--blue);fill:none;stroke-width:1.9;flex-shrink:0}
@@ -211,6 +213,19 @@
 
   /* ============ 案例欣赏（竖图 + 底白条） ============ */
   .cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .case-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:-14px auto 36px;max-width:1060px}
+  .case-tabs button{height:40px;padding:0 19px;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);font-size:14px;font-weight:600;letter-spacing:.02em;cursor:pointer;transition:all .2s;border-radius:2px;white-space:nowrap}
+  .case-tabs button:hover{border-color:var(--blue);color:var(--blue)}
+  .case-tabs button.is-active{background:var(--blue);border-color:var(--blue);color:#fff}
+  .ccard.is-hide{display:none}
+  .case-more{display:flex;justify-content:center;margin-top:38px}
+  .case-more[hidden]{display:none}
+  .case-more button{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 30px;border:1px solid var(--blue);background:#fff;color:var(--blue);font-size:14.5px;font-weight:700;letter-spacing:.03em;cursor:pointer;border-radius:2px;transition:all .22s}
+  .case-more button:hover{background:var(--blue);color:#fff}
+  .case-more button:hover .cnt{color:rgba(255,255,255,.75)}
+  .case-more .cnt{font-size:12.5px;font-weight:500;color:var(--muted);transition:color .22s}
+  .case-more .cnt b{font-family:var(--num);font-weight:700}
+  .case-more svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2}
   .ccard{position:relative;display:block;overflow:hidden;background:#dfe4ef;aspect-ratio:3/3.75}
   .ccard img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,.61,.36,1)}
   .ccard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,17,54,0) 42%,rgba(8,17,54,.42) 100%);transition:opacity .3s}
@@ -449,6 +464,11 @@
     .about-card b{font-size:28px}
     .about-points{grid-template-columns:1fr;gap:10px}
     .cgrid{grid-template-columns:1fr 1fr;gap:10px}
+    .case-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:-6px -18px 24px;padding:2px 18px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .case-tabs::-webkit-scrollbar{display:none}
+    .case-tabs button{flex:0 0 auto;height:36px;padding:0 14px;font-size:13px}
+    .case-more{margin-top:26px}
+    .case-more button{height:44px;padding:0 22px;font-size:14px}
     .ccard{aspect-ratio:3/3.9}
     .ccard .bar{padding:9px 10px;flex-direction:column;align-items:flex-start;gap:2px}
     .ccard .bar b{font-size:13.5px}
@@ -521,7 +541,20 @@
         </div>
       </div>
       <a href="#custom">定制服务</a>
-      <a href="#cases">案例欣赏</a>
+      <div class="has-sub">
+        <a href="#cases">案例欣赏 <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5"/></svg></a>
+        <div class="sub">
+          <a href="#cases" data-case="edu">教育空间 <small>EDUCATION</small></a>
+          <a href="#cases" data-case="med">医疗空间 <small>MEDICAL</small></a>
+          <a href="#cases" data-case="office">办公空间 <small>OFFICE</small></a>
+          <a href="#cases" data-case="sport">运动舞蹈 <small>SPORTS &amp; DANCE</small></a>
+          <a href="#cases" data-case="comm">商业展厅 <small>RETAIL</small></a>
+          <a href="#cases" data-case="home">家居空间 <small>HOME</small></a>
+          <a href="#cases" data-case="ind">工业厂房 <small>INDUSTRY</small></a>
+          <a href="#cases" data-case="stair">楼梯踏步 <small>STAIRS</small></a>
+          <a href="#cases" data-case="all" class="all">查看全部案例 <small>ALL</small></a>
+        </div>
+      </div>
       <a href="#solutions">解决方案</a>
       <a href="#news">选材知识</a>
       <a href="#about">关于我们</a>
@@ -712,34 +745,127 @@
       <header class="sec-head rv">
         <span class="en">CASE APPRECIATION</span>
         <h2>案例欣赏</h2>
-        <p class="lead">教育、医疗、办公、运动、商业、家居——不同空间，配不同的地面材料。下面都是实景拍摄，供选材参考。</p>
+        <p class="lead">按空间分成 8 大类，先看 6 个代表案例，点「查看更多案例」再看剩下的；也可以直接在分类里筛。</p>
         <div class="sec-head-line" aria-hidden="true"><i></i></div>
       </header>
-      <div class="cgrid">
-        <a class="ccard rv" href="#contact">
+
+      <div class="case-tabs rv" role="tablist" aria-label="案例分类">
+        <button type="button" class="is-active" data-filter="all" role="tab" aria-selected="true">全部</button>
+        <button type="button" data-filter="edu" role="tab" aria-selected="false">教育空间</button>
+        <button type="button" data-filter="med" role="tab" aria-selected="false">医疗空间</button>
+        <button type="button" data-filter="office" role="tab" aria-selected="false">办公空间</button>
+        <button type="button" data-filter="sport" role="tab" aria-selected="false">运动舞蹈</button>
+        <button type="button" data-filter="comm" role="tab" aria-selected="false">商业展厅</button>
+        <button type="button" data-filter="home" role="tab" aria-selected="false">家居空间</button>
+        <button type="button" data-filter="ind" role="tab" aria-selected="false">工业厂房</button>
+        <button type="button" data-filter="stair" role="tab" aria-selected="false">楼梯踏步</button>
+      </div>
+
+      <div class="cgrid" id="caseGrid">
+        <a class="ccard rv" href="#contact" data-cat="edu">
           <img loading="lazy" decoding="async" src="assets/case-edu.jpg" alt="幼儿园活动区整张铺贴的浅灰色塑胶地板实景" width="900" height="523">
-          <span class="bar"><span><b>教育空间</b><small>EDUCATION</small></span><span class="rd">查看案例 +</span></span>
+          <span class="bar"><span><b>幼儿园 · 活动区</b><small>KINDERGARTEN</small></span><span class="rd">查看案例 +</span></span>
         </a>
-        <a class="ccard rv d1" href="#contact">
+        <a class="ccard rv d1" href="#contact" data-cat="med">
           <img loading="lazy" decoding="async" src="assets/case-med.jpg" alt="牙科诊室整间铺贴蓝色同质透心地胶实景" width="900" height="675">
-          <span class="bar"><span><b>医疗空间</b><small>MEDICAL</small></span><span class="rd">查看案例 +</span></span>
+          <span class="bar"><span><b>牙科诊室</b><small>DENTAL CLINIC</small></span><span class="rd">查看案例 +</span></span>
         </a>
-        <a class="ccard rv d2" href="#contact">
+        <a class="ccard rv d2" href="#contact" data-cat="office">
           <img loading="lazy" decoding="async" src="assets/case-office.jpg" alt="办公室木纹塑胶地板实景" width="900" height="1200">
-          <span class="bar"><span><b>办公空间</b><small>OFFICE</small></span><span class="rd">查看案例 +</span></span>
+          <span class="bar"><span><b>办公室 · 会客区</b><small>OFFICE</small></span><span class="rd">查看案例 +</span></span>
         </a>
-        <a class="ccard rv" href="#contact">
-          <img loading="lazy" decoding="async" src="assets/sports.jpg" alt="舞蹈室整张铺贴的灰色舞蹈地胶与镜墙实景" width="900" height="675" style="object-position:80% 50%">
-          <span class="bar"><span><b>运动空间</b><small>SPORTS &amp; DANCE</small></span><span class="rd">查看案例 +</span></span>
+        <a class="ccard rv" href="#contact" data-cat="sport">
+          <img loading="lazy" decoding="async" src="assets/banner-dance.jpg" alt="舞蹈室镜墙、把杆与灰色舞蹈地胶实景" width="1440" height="1080">
+          <span class="bar"><span><b>舞蹈室 · 镜墙把杆</b><small>DANCE STUDIO</small></span><span class="rd">查看案例 +</span></span>
         </a>
-        <a class="ccard rv d1" href="#contact">
+        <a class="ccard rv d1" href="#contact" data-cat="comm">
           <img loading="lazy" decoding="async" src="assets/showroom.jpg" alt="展厅整张铺贴的浅灰色塑胶地板实景" width="900" height="1200">
-          <span class="bar"><span><b>商业空间</b><small>COMMERCIAL</small></span><span class="rd">查看案例 +</span></span>
+          <span class="bar"><span><b>展厅 · 品牌馆</b><small>SHOWROOM</small></span><span class="rd">查看案例 +</span></span>
         </a>
-        <a class="ccard rv d2" href="#contact">
-          <img loading="lazy" decoding="async" src="assets/cat-2.jpg" alt="住宅改造整张铺贴的木纹地板革实景" width="900" height="1200">
-          <span class="bar"><span><b>家居空间</b><small>HOME</small></span><span class="rd">查看案例 +</span></span>
+        <a class="ccard rv d2" href="#contact" data-cat="home">
+          <img loading="lazy" decoding="async" src="assets/cat-2.jpg" alt="住宅整张铺贴的木纹地板革实景" width="900" height="1200">
+          <span class="bar"><span><b>住宅 · 旧房改造</b><small>HOME</small></span><span class="rd">查看案例 +</span></span>
         </a>
+        <a class="ccard rv" href="#contact" data-cat="ind">
+          <img loading="lazy" decoding="async" src="assets/case-ind-1.jpg" alt="车间蓝色整张铺贴地面实景" width="800" height="1067">
+          <span class="bar"><span><b>车间 · 蓝色地坪</b><small>WORKSHOP</small></span><span class="rd">查看案例 +</span></span>
+        </a>
+        <a class="ccard rv d1" href="#contact" data-cat="stair">
+          <img loading="lazy" decoding="async" src="assets/case-stair-1.jpg" alt="红色整铺楼梯踏步实景" width="800" height="1067">
+          <span class="bar"><span><b>楼梯 · 红色梯段</b><small>STAIRS</small></span><span class="rd">查看案例 +</span></span>
+        </a>
+        <a class="ccard rv d2" href="#contact" data-cat="edu">
+          <img loading="lazy" decoding="async" src="assets/case-edu-2.jpg" alt="幼儿园接待大厅彩色与木纹地面实景" width="800" height="533">
+          <span class="bar"><span><b>幼儿园 · 接待大厅</b><small>KINDERGARTEN</small></span><span class="rd">查看案例 +</span></span>
+        </a>
+        <a class="ccard rv" href="#contact" data-cat="med">
+          <img loading="lazy" decoding="async" src="assets/case-med-2.jpg" alt="医院走廊蓝色与绿色同质透心地胶实景" width="800" height="1067">
+          <span class="bar"><span><b>医院 · 洁净走廊</b><small>HOSPITAL</small></span><span class="rd">查看案例 +</span></span>
+        </a>
+        <a class="ccard rv d1" href="#contact" data-cat="office">
+          <img loading="lazy" decoding="async" src="assets/case-office-2.jpg" alt="办公与用餐区双色拼接地板实景" width="800" height="1067">
+          <span class="bar"><span><b>办公 · 双色拼接</b><small>OFFICE</small></span><span class="rd">查看案例 +</span></span>
+        </a>
+        <a class="ccard rv d2" href="#contact" data-cat="sport">
+          <img loading="lazy" decoding="async" src="assets/sports.jpg" alt="舞蹈室整张铺贴的灰色舞蹈地胶与镜墙实景" width="900" height="675" style="object-position:80% 50%">
+          <span class="bar"><span><b>舞蹈室 · 灰地整铺</b><small>DANCE STUDIO</small></span><span class="rd">查看案例 +</span></span>
+        </a>
+        <a class="ccard rv" href="#contact" data-cat="comm">
+          <img loading="lazy" decoding="async" src="assets/corridor.jpg" alt="博物馆整张铺贴的浅绿色塑胶地板实景" width="900" height="506">
+          <span class="bar"><span><b>博物馆 · 标本展厅</b><small>MUSEUM</small></span><span class="rd">查看案例 +</span></span>
+        </a>
+        <a class="ccard rv d1" href="#contact" data-cat="home">
+          <img loading="lazy" decoding="async" src="assets/case-home-2.jpg" alt="集装箱改造空间整张铺贴地面实景" width="800" height="1067">
+          <span class="bar"><span><b>集装箱 · 民宿改造</b><small>CONTAINER HOME</small></span><span class="rd">查看案例 +</span></span>
+        </a>
+        <a class="ccard rv d2" href="#contact" data-cat="ind">
+          <img loading="lazy" decoding="async" src="assets/case-ind-2.jpg" alt="仓储区域绿色整张铺贴地面实景" width="800" height="1067">
+          <span class="bar"><span><b>仓储 · 绿色地面</b><small>WAREHOUSE</small></span><span class="rd">查看案例 +</span></span>
+        </a>
+        <a class="ccard rv" href="#contact" data-cat="stair">
+          <img loading="lazy" decoding="async" src="assets/case-stair-2.jpg" alt="黄墙配彩色楼梯踏步实景" width="800" height="1067">
+          <span class="bar"><span><b>楼梯 · 彩色梯段</b><small>STAIRS</small></span><span class="rd">查看案例 +</span></span>
+        </a>
+        <a class="ccard rv d1" href="#contact" data-cat="edu">
+          <img loading="lazy" decoding="async" src="assets/case-edu-3.jpg" alt="教室整张铺贴的木纹地面实景" width="800" height="800">
+          <span class="bar"><span><b>教室 · 木纹地面</b><small>CLASSROOM</small></span><span class="rd">查看案例 +</span></span>
+        </a>
+        <a class="ccard rv d2" href="#contact" data-cat="med">
+          <img loading="lazy" decoding="async" src="assets/case-med-3.jpg" alt="实验室整张铺贴的蓝色地面实景" width="800" height="600">
+          <span class="bar"><span><b>实验室 · 洁净区</b><small>LABORATORY</small></span><span class="rd">查看案例 +</span></span>
+        </a>
+        <a class="ccard rv" href="#contact" data-cat="office">
+          <img loading="lazy" decoding="async" src="assets/case-office-3.jpg" alt="办公区整张铺贴的灰色塑胶地板实景" width="800" height="1067">
+          <span class="bar"><span><b>办公区 · 整张铺贴</b><small>OFFICE</small></span><span class="rd">查看案例 +</span></span>
+        </a>
+        <a class="ccard rv d1" href="#contact" data-cat="sport">
+          <img loading="lazy" decoding="async" src="assets/case-sport-3.jpg" alt="健身房跑道区与器械区深色运动地胶实景" width="800" height="1067">
+          <span class="bar"><span><b>健身房 · 跑道区</b><small>GYM</small></span><span class="rd">查看案例 +</span></span>
+        </a>
+        <a class="ccard rv d2" href="#contact" data-cat="comm">
+          <img loading="lazy" decoding="async" src="assets/hero-floor.jpg" alt="宴会大厅大面积白色整张铺贴地面实景" width="900" height="675">
+          <span class="bar"><span><b>宴会 · 白色舞台</b><small>EVENT</small></span><span class="rd">查看案例 +</span></span>
+        </a>
+        <a class="ccard rv" href="#contact" data-cat="home">
+          <img loading="lazy" decoding="async" src="assets/case-home-3.jpg" alt="浴室干湿区整张铺贴地面实景" width="800" height="600">
+          <span class="bar"><span><b>浴室 · 干湿区</b><small>BATHROOM</small></span><span class="rd">查看案例 +</span></span>
+        </a>
+        <a class="ccard rv d1" href="#contact" data-cat="ind">
+          <img loading="lazy" decoding="async" src="assets/case-ind-3.jpg" alt="生产线设备区整张铺贴地面实景" width="800" height="600">
+          <span class="bar"><span><b>生产线 · 设备区</b><small>PRODUCTION</small></span><span class="rd">查看案例 +</span></span>
+        </a>
+        <a class="ccard rv d2" href="#contact" data-cat="stair">
+          <img loading="lazy" decoding="async" src="assets/case-stair-3.jpg" alt="彩虹拼色楼梯踏步实景" width="800" height="1067">
+          <span class="bar"><span><b>楼梯 · 彩虹拼接</b><small>STAIRS</small></span><span class="rd">查看案例 +</span></span>
+        </a>
+      </div>
+
+      <div class="case-more rv" id="caseMoreWrap">
+        <button type="button" id="caseMore" aria-controls="caseGrid">
+          查看更多案例
+          <span class="cnt">还有 <b id="caseMoreNum">18</b> 张</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+        </button>
       </div>
     </div>
   </section>
@@ -1095,20 +1221,65 @@
     var open = links.classList.toggle('open');
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
-  // 移动端二级菜单
-  var subToggle = document.querySelector('.has-sub > a');
-  subToggle.addEventListener('click', function (e) {
-    if (window.matchMedia('(max-width:1024px)').matches) {
-      e.preventDefault();
-      var p = this.parentElement;
-      var open = p.classList.toggle('open');
-      this.setAttribute('aria-expanded', open ? 'true' : 'false');
-    }
+  // 移动端二级菜单（产品中心 / 案例欣赏）
+  document.querySelectorAll('.has-sub > a').forEach(function (t) {
+    t.addEventListener('click', function (e) {
+      if (window.matchMedia('(max-width:1024px)').matches) {
+        e.preventDefault();
+        var p = this.parentElement;
+        var open = p.classList.toggle('open');
+        this.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+    });
   });
+
+  // 案例分类筛选 + 分页（默认 6 张，点「查看更多案例」每次再加载 6 张）
+  var caseButtons = Array.prototype.slice.call(document.querySelectorAll('.case-tabs button'));
+  var caseCards = Array.prototype.slice.call(document.querySelectorAll('#caseGrid .ccard'));
+  var caseMoreWrap = document.getElementById('caseMoreWrap');
+  var caseMoreBtn = document.getElementById('caseMore');
+  var caseMoreNum = document.getElementById('caseMoreNum');
+  var CASE_PAGE = 6;
+  var caseCat = 'all', caseShown = CASE_PAGE;
+  function renderCases() {
+    var matched = caseCards.filter(function (c) { return caseCat === 'all' || c.getAttribute('data-cat') === caseCat; });
+    var limit = Math.min(caseShown, matched.length);
+    caseCards.forEach(function (c) { c.classList.add('is-hide'); });
+    matched.slice(0, limit).forEach(function (c) { c.classList.remove('is-hide'); c.classList.add('in'); });
+    var rest = matched.length - limit;
+    if (rest > 0) { caseMoreWrap.hidden = false; caseMoreNum.textContent = rest; }
+    else { caseMoreWrap.hidden = true; }
+  }
+  function filterCases(cat) {
+    caseCat = cat || 'all';
+    caseShown = CASE_PAGE;
+    caseButtons.forEach(function (b) {
+      var on = b.getAttribute('data-filter') === caseCat;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    renderCases();
+  }
+  caseButtons.forEach(function (b) {
+    b.addEventListener('click', function () { filterCases(b.getAttribute('data-filter')); });
+  });
+  document.querySelectorAll('[data-case]').forEach(function (a) {
+    a.addEventListener('click', function () { filterCases(a.getAttribute('data-case')); });
+  });
+  caseMoreBtn.addEventListener('click', function () {
+    caseShown += CASE_PAGE;
+    renderCases();
+  });
+  filterCases('all');
   links.addEventListener('click', function (e) {
-    if (e.target.tagName === 'A' && !e.target.closest('.has-sub > a')) {
-      links.classList.remove('open'); burger.setAttribute('aria-expanded', 'false');
-    }
+    var a = e.target.closest ? e.target.closest('a') : null;
+    if (!a) return;
+    if (a.parentElement && a.parentElement.classList.contains('has-sub')) return; // 二级菜单标题本身不关闭
+    links.classList.remove('open'); burger.setAttribute('aria-expanded', 'false');
+    links.querySelectorAll('.has-sub.open').forEach(function (h) {
+      h.classList.remove('open');
+      var t = h.querySelector(':scope > a'); if (t) t.setAttribute('aria-expanded', 'false');
+    });
   });
 
   // 首屏轮播
