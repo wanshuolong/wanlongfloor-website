@@ -546,6 +546,30 @@
   .lb figcaption{color:#fff;font-size:14px;font-weight:600;text-align:center;letter-spacing:.02em}
   .lb-x{position:absolute;top:18px;right:22px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font-size:24px;line-height:1;cursor:pointer}
   .lb-x:hover{background:#fff;color:var(--ink)}
+
+  /* ============ 车间与发货实拍 ============ */
+  .prg{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+  .prg>*,.prg-row>*{min-width:0}
+  .prg figure,.prg-row figure{min-width:0;position:relative;overflow:hidden;background:#0e1640;margin:0}
+  .prg img,.prg-row img{position:absolute;inset:0;width:100%;max-width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s}
+  .prg figure:hover img,.prg-row figure:hover img{transform:scale(1.04)}
+  .prg figcaption,.prg-row figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 14px;background:linear-gradient(0deg,rgba(6,12,40,.86),rgba(6,12,40,0));color:#fff;display:flex;flex-direction:column;gap:2px;pointer-events:none}
+  .prg figcaption b,.prg-row figcaption b{font-size:15.5px;font-weight:800;letter-spacing:.02em}
+  .prg figcaption span,.prg-row figcaption span{font-size:12.5px;color:rgba(255,255,255,.8);line-height:1.6}
+  .prg-main{aspect-ratio:4/3}
+  .prg-side{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+  .prg-side figure{min-height:0}
+  .prg-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:16px;margin-top:16px}
+  .prg-row figure{height:300px}
+  @media (max-width:720px){
+    .prg{grid-template-columns:minmax(0,1fr);gap:12px}
+    .prg-side{gap:12px}
+    .prg-side figure{aspect-ratio:16/10}
+    .prg-main{aspect-ratio:4/3}
+    .prg-row{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+    .prg-row figure{height:auto;aspect-ratio:4/3}
+    .prg-row .prg-ship{aspect-ratio:16/9}
+  }
 </style>
 </head>
 <body>
@@ -803,6 +827,44 @@
           <b>110<i>万㎡</i></b>
           <small>常备库存 · 临沂仓</small>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 生产与发货实拍 -->
+  <section class="sec" id="production">
+    <div class="wrap">
+      <header class="sec-head rv">
+        <span class="en">PRODUCTION &amp; DISPATCH</span>
+        <h2>车间与发货实拍</h2>
+        <p class="lead">从卷材下线、分切打包到整车装车，生产线与仓库实拍——货源稳不稳、交期准不准，直接看车间。</p>
+        <div class="sec-head-line" aria-hidden="true"><i></i></div>
+      </header>
+      <div class="prg rv">
+        <figure class="prg-main">
+          <img loading="lazy" decoding="async" src="assets/prod-main.webp" alt="压延复合产线：木纹卷材在大辊上连续成型" width="1600" height="1200">
+          <figcaption><b>压延复合产线</b><span>卷材在线成型、贴膜压花，花色与厚度按订单排产</span></figcaption>
+        </figure>
+        <div class="prg-side">
+          <figure>
+            <img loading="lazy" decoding="async" src="assets/prod-1.webp" alt="同质透心产线：蓝色同透卷材过辊成型" width="1600" height="900">
+            <figcaption><b>同质透心产线</b><span>蓝色同透卷材过辊成型，耐磨层同步复合</span></figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" decoding="async" src="assets/prod-2.webp" alt="在线压光收卷：白色大卷在冷却辊上连续生产" width="1500" height="1125">
+            <figcaption><b>在线压光 · 收卷</b><span>大卷连续生产，幅宽 1.8–3.7m 按需分切</span></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="prg-row rv d1">
+        <figure>
+          <img loading="lazy" decoding="async" src="assets/prod-3.webp" alt="运动舞蹈地胶产线：绿色卷材收卷下线" width="1400" height="972">
+          <figcaption><b>运动 · 舞蹈地胶</b><span>绿色卷材收卷下线，按卷打托待发</span></figcaption>
+        </figure>
+        <figure class="prg-ship">
+          <img loading="lazy" decoding="async" src="assets/prod-ship.webp" alt="整车发货：红色货车装满打好包装的 PVC 地板卷材" width="1800" height="960">
+          <figcaption><b>整车 / 零担发货</b><span>临沂仓直发全国，整车拼车都能走</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
