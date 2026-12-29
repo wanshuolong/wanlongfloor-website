@@ -1761,11 +1761,11 @@
     var text = '【询价】称呼：' + payload['称呼'] + '\n手机：' + payload['手机'] + '\n品类：' + payload['需求品类']
       + (payload['收货城市'] ? '\n城市：' + payload['收货城市'] : '')
       + (payload['场地与面积'] ? '\n需求：' + payload['场地与面积'] : '');
-    note.textContent = '正在提交，请稍候（约 5–15 秒）…';
+    note.textContent = '正在提交，请不要关闭页面（可能需要 10–60 秒）…';
     note.style.color = '#77809a';
     if (formBtn) formBtn.disabled = true;
     var ctrl = ('AbortController' in window) ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 75000) : null;
     var endpoint = ['https://formsubmit.co/ajax/', '17660582228', '@', '163.com'].join('');
     fetch(endpoint, {
       method: 'POST',
