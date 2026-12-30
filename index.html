@@ -570,6 +570,72 @@
     .prg-row figure{height:auto;aspect-ratio:4/3}
     .prg-row .prg-ship{aspect-ratio:16/9}
   }
+
+  /* ============ 检测报告 ============ */
+  .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .cert-card{background:#fff;border:1px solid var(--line);padding:24px 24px 20px;display:flex;flex-direction:column;position:relative}
+  .cert-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--blue),var(--gold))}
+  .cert-top{display:flex;justify-content:space-between;gap:10px;font-size:10.5px;letter-spacing:.12em;color:var(--muted);font-weight:700}
+  .cert-no{letter-spacing:.02em;font-weight:600;font-family:var(--num);color:#8b96ae;white-space:nowrap}
+  .cert-big{font-family:var(--num);font-size:52px;line-height:1.05;font-weight:700;color:var(--blue);margin-top:16px}
+  .cert-big small{font-family:var(--ff);font-size:16px;font-weight:800;margin-left:4px}
+  .cert-big.txt{font-family:var(--ff);font-size:42px;font-weight:800;letter-spacing:.02em}
+  .cert-card h3{font-size:19px;font-weight:800;margin-top:6px;letter-spacing:.02em}
+  .cert-card ul{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);display:grid;gap:8px}
+  .cert-card li{font-size:12.5px;line-height:1.8;color:var(--ink-2);padding-left:12px;position:relative}
+  .cert-card li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;background:var(--gold)}
+  .cert-card li b{color:var(--ink)}
+  .cert-foot{margin-top:auto;padding-top:14px;font-size:11px;color:#8b96ae;line-height:1.7;letter-spacing:.02em;font-family:var(--num)}
+  .cert-docs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
+  .cert-doc{background:#fff;border:1px solid var(--line);padding:8px 8px 10px;cursor:zoom-in;transition:border-color .2s,box-shadow .2s;margin:0}
+  .cert-doc:hover{border-color:var(--blue);box-shadow:0 18px 30px -24px rgba(11,26,92,.55)}
+  .cert-doc img{width:100%;height:auto;display:block;border:1px solid #eef1f8}
+  .cert-doc figcaption{margin-top:8px;font-size:11px;line-height:1.6;color:var(--muted);text-align:center}
+  .cert-doc figcaption b{display:block;font-size:12px;color:var(--ink);font-weight:700}
+  .cert-note{margin-top:16px;font-size:12px;color:var(--muted);line-height:1.8;text-align:center}
+  @media (max-width:980px){.cert-grid{grid-template-columns:1fr;gap:12px}.cert-docs{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:720px){.cert-docs{grid-template-columns:repeat(2,1fr)}.cert-big{font-size:44px}.cert-big.txt{font-size:36px}}
+
+  /* ============ 算量报价助手 ============ */
+  .calc{display:grid;grid-template-columns:1.02fr .98fr;border:1px solid var(--line);background:#fff;box-shadow:0 30px 60px -52px rgba(11,26,92,.5)}
+  .calc-form{padding:30px 32px;display:grid;gap:15px;align-content:start}
+  .calc-row{display:flex;flex-direction:column;gap:7px}
+  .calc-row label{font-size:13px;font-weight:700;color:var(--ink-2);letter-spacing:.02em}
+  .calc-row label span{color:var(--muted);font-weight:600}
+  .calc-row input,.calc-row select{height:46px;border:1px solid var(--line-2);background:#fbfcfe;padding:0 12px;font-size:15px;color:var(--ink);border-radius:2px;width:100%;font-family:inherit}
+  .calc-row input:focus,.calc-row select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(17,38,131,.08)}
+  .calc-row input[readonly]{background:#f1f4fb;color:var(--blue);font-weight:700}
+  .calc-lw{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .calc-hint{font-size:12.5px;color:var(--muted);margin-top:-9px}
+  .calc-hint button{border:0;background:none;color:var(--blue);font-weight:700;cursor:pointer;text-decoration:underline;padding:0;font-family:inherit;font-size:12.5px}
+  .calc-out{background:linear-gradient(160deg,#0d1e63,#12308f);color:#fff;padding:30px 32px;display:flex;flex-direction:column;min-width:0}
+  .calc-out-tag{font-size:11px;letter-spacing:.18em;color:rgba(255,255,255,.55);font-weight:700}
+  .calc-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+  .calc-res div{border-top:1px solid rgba(255,255,255,.2);padding-top:12px;min-width:0}
+  .calc-res b{font-family:var(--num);font-size:36px;line-height:1.1;color:#fff;display:block;letter-spacing:.01em}
+  .calc-res small{display:block;margin-top:6px;font-size:11.5px;color:rgba(255,255,255,.66);line-height:1.5}
+  .calc-sum{margin-top:16px;font-size:13px;color:rgba(255,255,255,.84);line-height:1.8}
+  .calc-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .calc-acts .btn{height:46px;padding:0 20px;font-size:13.5px}
+  .calc-out .btn-line{color:#fff;border-color:rgba(255,255,255,.4)}
+  .calc-out .btn-line:hover{background:#fff;color:var(--blue)}
+  .calc-note{margin-top:auto;padding-top:18px;font-size:11.5px;color:rgba(255,255,255,.55);line-height:1.75}
+  @media (max-width:900px){.calc{grid-template-columns:1fr}.calc-form{padding:22px 18px}.calc-out{padding:24px 18px}.calc-res b{font-size:30px}}
+
+  /* ============ 微信二维码 & 地图导航 ============ */
+  .qr-box{display:flex;gap:18px;align-items:center;margin-top:22px;padding:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:4px}
+  .qr-box figure{flex:0 0 168px;background:#fff;padding:6px;border-radius:4px;cursor:zoom-in;overflow:hidden;margin:0}
+  .qr-box img{width:100%;height:auto;display:block}
+  .qr-txt{min-width:0}
+  .qr-txt b{display:block;font-size:15.5px;font-weight:800;color:#fff;letter-spacing:.02em}
+  .qr-txt p{margin-top:6px;font-size:13.5px;color:rgba(255,255,255,.9)}
+  .qr-txt p a{color:var(--gold);font-family:var(--num);font-size:15px;letter-spacing:.03em}
+  .qr-txt small{display:block;margin-top:6px;font-size:12px;color:rgba(255,255,255,.6);line-height:1.75}
+  .map-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+  .map-acts a{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 12px;border:1px solid rgba(255,255,255,.32);border-radius:2px;font-size:12px;color:#fff;transition:all .2s;white-space:nowrap}
+  .map-acts a:hover{background:var(--gold);border-color:var(--gold);color:#101a33}
+  .map-acts svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8}
+  @media (max-width:720px){.qr-box{flex-direction:column;align-items:flex-start;gap:12px}.qr-box figure{flex:none;width:150px}}
 </style>
 </head>
 <body>
@@ -866,6 +932,73 @@
           <figcaption><b>整车 / 零担发货</b><span>临沂仓直发全国，整车拼车都能走</span></figcaption>
         </figure>
       </div>
+    </div>
+  </section>
+
+  <!-- 检测报告 -->
+  <section class="sec bg" id="reports">
+    <div class="wrap">
+      <header class="sec-head rv">
+        <span class="en">TEST REPORTS</span>
+        <h2>检测报告：耐磨、阻燃、甲醛逐项可查</h2>
+        <p class="lead">国家建筑材料测试中心（国检集团 CTC）与京立安检测实测：2025 年 9 月送检的 2.0mm 密实卷材、2.0mm 同质透心卷材，核心指标全部合格，报告编号公开可核对。</p>
+        <div class="sec-head-line" aria-hidden="true"><i></i></div>
+      </header>
+      <div class="cert-grid rv">
+        <article class="cert-card">
+          <div class="cert-top"><span>WEAR · PHYSICAL</span><span class="cert-no">J258048911143BR</span></div>
+          <div class="cert-big">P<small>级</small></div>
+          <h3>耐磨 · 物理性能</h3>
+          <ul>
+            <li><b>同质透心 2.0mm</b>：耐磨等级 P 级，体积损失 2.8 cm³（标准 2.0–4.0）｜GB/T 11982.2-2015</li>
+            <li><b>商用密实 2.0mm</b>：9 项物理性能全部符合——残留凹陷 0.01mm（≤0.10）、焊接强度 470N/50mm（≥240）、椅子脚轮试验无破坏、加热翘曲 0mm</li>
+          </ul>
+          <div class="cert-foot">GB/T 11982.2-2015 ／ GB/T 11982.1-2015</div>
+        </article>
+        <article class="cert-card">
+          <div class="cert-top"><span>FIRE RETARDANCY</span><span class="cert-no">WT2025B03A01255</span></div>
+          <div class="cert-big">B1<small>级</small></div>
+          <h3>防火阻燃 · GB 8624</h3>
+          <ul>
+            <li>燃烧性能 <b>B1（C-s1, t0）级难燃材料（制品）</b>｜GB 8624-2012</li>
+            <li>临界热辐射通量 6.8 kW/m²（≥4.5）· 20s 焰尖高度 &lt;150mm · 产烟量 250 %·min（≤750）· 产烟毒性 ZA1 级</li>
+          </ul>
+          <div class="cert-foot">检验机构：国家建筑材料测试中心 · 2025-11-17</div>
+        </article>
+        <article class="cert-card">
+          <div class="cert-top"><span>FORMALDEHYDE · VOC</span><span class="cert-no">WT2025B01A05280</span></div>
+          <div class="cert-big txt">未检出</div>
+          <h3>甲醛 · 有害物质</h3>
+          <ul>
+            <li><b>甲醛释放量 未检出</b>（&lt;0.0018 mg/m³）｜ISO 16000-9:2006</li>
+            <li>氯乙烯单体 未检出（&lt;0.1 mg/kg）· 挥发物 17.5 g/m²（≤40）· 可溶性铅 0.8 / 镉 6.2 mg/m²（≤20）｜GB 18586-2001</li>
+          </ul>
+          <div class="cert-foot">检测机构：国家建筑材料测试中心 · 2025 年送检</div>
+        </article>
+      </div>
+      <div class="cert-docs rv d1">
+        <figure class="cert-doc" data-cap="同质透心 2.0mm 检测报告 · 耐磨等级 P 级 / 燃烧性能 B1（J258048911143BR）">
+          <img loading="lazy" decoding="async" src="assets/cert-wear.webp" alt="同质透心 2.0mm 检测报告第 3 页：耐磨等级 P 级、燃烧性能 B1" width="630" height="900">
+          <figcaption><b>同透 · 耐磨 P 级</b>J258048911143BR</figcaption>
+        </figure>
+        <figure class="cert-doc" data-cap="密实 2.0mm 阻燃检测报告：B1（C-s1, t0）级（WT2025B03A01255）">
+          <img loading="lazy" decoding="async" src="assets/cert-fire.webp" alt="密实 2.0mm 阻燃检测报告首页：GB 8624-2012 B1 级" width="663" height="900">
+          <figcaption><b>阻燃 B1 级</b>WT2025B03A01255</figcaption>
+        </figure>
+        <figure class="cert-doc" data-cap="密实 2.0mm 甲醛检测报告：未检出 &lt;0.0018 mg/m³（WT2025B01A05280）">
+          <img loading="lazy" decoding="async" src="assets/cert-form.webp" alt="密实 2.0mm 甲醛检测报告结果页：甲醛释放量未检出" width="663" height="900">
+          <figcaption><b>甲醛未检出</b>WT2025B01A05280</figcaption>
+        </figure>
+        <figure class="cert-doc" data-cap="密实 2.0mm 有害物质检测报告：氯乙烯单体未检出、重金属达标（WT2025B01A05279）">
+          <img loading="lazy" decoding="async" src="assets/cert-harm.webp" alt="密实 2.0mm 有害物质检测报告结果页" width="663" height="900">
+          <figcaption><b>有害物质达标</b>WT2025B01A05279</figcaption>
+        </figure>
+        <figure class="cert-doc" data-cap="密实 2.0mm 物理性能检测报告：9 项全部符合（WT2025B03A01254）">
+          <img loading="lazy" decoding="async" src="assets/cert-phys.webp" alt="密实 2.0mm 物理性能检测报告结果页：9 项全部符合" width="663" height="900">
+          <figcaption><b>物理性能 9 项</b>WT2025B03A01254</figcaption>
+        </figure>
+      </div>
+      <p class="cert-note rv d1">点击任一报告页可放大查看。检测样品为 2025 年 9 月送检的 2.0mm 密实卷材与同质透心卷材；不同厚度 / 品类报告略有差异，完整电子版可致电 199 6397 9388（微信同号）索取。</p>
     </div>
   </section>
 
@@ -1204,6 +1337,80 @@
     </div>
   </section>
 
+  <!-- 算量报价助手 -->
+  <section class="sec" id="calculator">
+    <div class="wrap">
+      <header class="sec-head rv">
+        <span class="en">AREA &amp; QUOTE HELPER</span>
+        <h2>算量报价助手</h2>
+        <p class="lead">填面积、选卷宽，30 秒算出要买多少卷、多少胶；结果一键带进询价单，我们按当日现货花色给批发价。</p>
+        <div class="sec-head-line" aria-hidden="true"><i></i></div>
+      </header>
+      <div class="calc rv" id="calc">
+        <div class="calc-form">
+          <div class="calc-row">
+            <label for="calc-area">场地面积 <span>（㎡）</span></label>
+            <input id="calc-area" type="number" min="1" step="1" value="300" inputmode="decimal">
+          </div>
+          <div class="calc-hint">不知道面积？<button type="button" id="calc-toggle">按 长 × 宽 来算</button></div>
+          <div class="calc-lw" id="calc-lw" hidden>
+            <div class="calc-row"><label for="calc-len">长（m）</label><input id="calc-len" type="number" min="0.1" step="0.1" value="20" inputmode="decimal"></div>
+            <div class="calc-row"><label for="calc-wid">宽（m）</label><input id="calc-wid" type="number" min="0.1" step="0.1" value="15" inputmode="decimal"></div>
+          </div>
+          <div class="calc-row">
+            <label for="calc-cat">品类</label>
+            <select id="calc-cat">
+              <option value="0">塑胶地板（密实 / 发泡卷材）</option>
+              <option value="3">同质透心卷材</option>
+              <option value="2">运动舞蹈地胶</option>
+              <option value="1">地板革</option>
+            </select>
+          </div>
+          <div class="calc-row">
+            <label for="calc-width">卷材宽度</label>
+            <select id="calc-width">
+              <option value="1.8">1.8 m</option>
+              <option value="2" selected>2.0 m（常规）</option>
+              <option value="2.5">2.5 m</option>
+              <option value="3">3.0 m</option>
+              <option value="3.3">3.3 m</option>
+              <option value="3.7">3.7 m</option>
+            </select>
+          </div>
+          <div class="calc-row">
+            <label for="calc-loss">损耗率</label>
+            <select id="calc-loss">
+              <option value="5">5%（常规方正场地）</option>
+              <option value="8" selected>8%（有柱 / 门洞 / 拐角）</option>
+              <option value="10">10%（异形 / 多房间）</option>
+            </select>
+          </div>
+          <div class="calc-row">
+            <label for="calc-glue">胶水施工方式</label>
+            <select id="calc-glue">
+              <option value="0.4" selected>满刮胶（约 0.4kg/㎡）</option>
+              <option value="0.25">局部点刮（约 0.25kg/㎡）</option>
+            </select>
+          </div>
+        </div>
+        <div class="calc-out">
+          <span class="calc-out-tag">估算结果 · 按 20m / 卷</span>
+          <div class="calc-res">
+            <div><b id="calc-r-area">324</b><small>建议采购面积（㎡）</small></div>
+            <div><b id="calc-r-rolls">9</b><small>预计需要卷数（卷）</small></div>
+            <div><b id="calc-r-glue">120</b><small>胶水约需（kg）</small></div>
+          </div>
+          <p class="calc-sum" id="calc-sum">面积 300㎡ · 2.0m 宽 · 损耗 8% → 建议采购 324㎡，预计 9 卷，胶水约 120kg</p>
+          <div class="calc-acts">
+            <button type="button" class="btn btn-blue" id="calc-quote">带入询价单，获取批发价 →</button>
+            <a class="btn btn-line" href="tel:19963979388">电话直接问：199 6397 9388</a>
+          </div>
+          <p class="calc-note">* 按 20m 标准卷长估算，实际以排版拼裁、现货卷长与花色为准；焊线、自流平用量按现场另计。批发价按数量与花色一单一议。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 联系我们 -->
   <section class="sec bg" id="contact">
     <div class="wrap">
@@ -1233,7 +1440,12 @@
             </li>
             <li>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-              <div><small>地址</small><b>山东省临沂市兰山区临沂高新技术产业开发区<br>万硕龙塑胶地板全国运营中心</b></div>
+              <div><small>地址</small><b>山东省临沂市兰山区临沂高新技术产业开发区<br>万硕龙塑胶地板全国运营中心</b>
+                <div class="map-acts">
+                  <a href="https://uri.amap.com/search?keyword=%E4%B8%87%E7%A1%95%E9%BE%99%E5%A1%91%E8%83%B6%E5%9C%B0%E6%9D%BF%E5%85%A8%E5%9B%BD%E8%BF%90%E8%90%A5%E4%B8%AD%E5%BF%83&amp;city=%E4%B8%B4%E6%B2%82" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>高德地图导航</a>
+                  <a href="https://map.baidu.com/search/%E4%B8%87%E7%A1%95%E9%BE%99%E5%A1%91%E8%83%B6%E5%9C%B0%E6%9D%BF%E5%85%A8%E5%9B%BD%E8%BF%90%E8%90%A5%E4%B8%AD%E5%BF%83" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>百度地图</a>
+                </div>
+              </div>
             </li>
             <li>
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -1243,6 +1455,16 @@
           <div class="c-btns">
             <a class="btn btn-gold" href="tel:19963979388">一键拨号</a>
             <a class="btn btn-line-w" href="#sample">免费寄样</a>
+          </div>
+          <div class="qr-box">
+            <figure class="qr-zoom" data-cap="微信扫码 · 添加销售经理周毅 176 6058 2228">
+              <img loading="lazy" decoding="async" src="assets/wechat-qr.webp" data-full="assets/wechat-qr.jpg" alt="万龙新材微信二维码：销售经理周毅 176 6058 2228" width="720" height="950">
+            </figure>
+            <div class="qr-txt">
+              <b>微信扫码 · 直接问价看色卡</b>
+              <p>销售经理 周毅 · <a href="tel:17660582228">176 6058 2228</a></p>
+              <small>发面积 / 发用途，当天报价、安排免费寄样；点二维码可放大长按识别。</small>
+            </div>
           </div>
         </div>
 
@@ -1299,6 +1521,9 @@
         <h4>了解万龙</h4>
         <ul>
           <li><a href="#about">关于我们</a></li>
+          <li><a href="#production">车间实拍</a></li>
+          <li><a href="#reports">检测报告</a></li>
+          <li><a href="#calculator">算量报价</a></li>
           <li><a href="#cases">案例欣赏</a></li>
           <li><a href="#custom">定制服务</a></li>
           <li><a href="#solutions">解决方案</a></li>
@@ -1883,9 +2108,64 @@
         lbCap.textContent = card.querySelector('h3').textContent;
         lb.hidden = false; return;
       }
+      var zoom = e.target.closest ? e.target.closest('.cert-doc, .qr-zoom') : null;
+      if (zoom) {
+        var zi = zoom.querySelector('img');
+        lbImg.src = (zi && zi.getAttribute('data-full')) || ((zi && zi.getAttribute('src')) || '').replace(/\.webp$/, '.jpg');
+        lbImg.alt = (zi && zi.alt) || '';
+        lbCap.textContent = zoom.getAttribute('data-cap') || (zoom.querySelector('figcaption') ? zoom.querySelector('figcaption').textContent : (zi && zi.alt) || '');
+        lb.hidden = false; e.preventDefault(); return;
+      }
       if (!lb.hidden && (e.target === lb || (e.target.closest && e.target.closest('.lb-x')))) { close(); e.preventDefault(); }
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) close(); });
+  })();
+  // 算量报价助手
+  (function () {
+    var area = document.getElementById('calc-area'), len = document.getElementById('calc-len'), wid = document.getElementById('calc-wid');
+    if (!area || !len || !wid) return;
+    var width = document.getElementById('calc-width'), loss = document.getElementById('calc-loss'), glue = document.getElementById('calc-glue'), cat = document.getElementById('calc-cat');
+    var lw = document.getElementById('calc-lw'), toggle = document.getElementById('calc-toggle');
+    var rArea = document.getElementById('calc-r-area'), rRolls = document.getElementById('calc-r-rolls'), rGlue = document.getElementById('calc-r-glue'), sum = document.getElementById('calc-sum');
+    var btn = document.getElementById('calc-quote');
+    var useLW = false, last = null;
+    function calc() {
+      var a = useLW ? (parseFloat(len.value) || 0) * (parseFloat(wid.value) || 0) : (parseFloat(area.value) || 0);
+      if (useLW) area.value = Math.round(a * 10) / 10;
+      if (a <= 0) { a = 0; }
+      var w = parseFloat(width.value) || 2, ls = parseFloat(loss.value) || 0, gr = parseFloat(glue.value) || 0.4;
+      var buy = Math.ceil(a * (1 + ls / 100));
+      var rolls = a > 0 ? Math.max(1, Math.ceil(buy / (w * 20))) : 0;
+      var glueKg = Math.ceil(a * gr);
+      rArea.textContent = buy; rRolls.textContent = rolls; rGlue.textContent = glueKg;
+      var aTxt = (Math.round(a * 10) / 10);
+      sum.textContent = '面积 ' + aTxt + '㎡ · ' + w + 'm 宽 · 损耗 ' + ls + '% → 建议采购 ' + buy + '㎡，预计 ' + rolls + ' 卷，胶水约 ' + glueKg + 'kg';
+      last = { area: aTxt, w: w, ls: ls, buy: buy, rolls: rolls, glueKg: glueKg };
+    }
+    toggle.addEventListener('click', function () {
+      useLW = !useLW;
+      lw.hidden = !useLW;
+      area.readOnly = useLW;
+      toggle.textContent = useLW ? '改回直接填面积' : '按 长 × 宽 来算';
+      calc();
+    });
+    [area, len, wid, width, loss, glue, cat].forEach(function (el) {
+      el.addEventListener('input', calc); el.addEventListener('change', calc);
+    });
+    btn.addEventListener('click', function () {
+      calc();
+      if (!last) return;
+      var need = document.getElementById('f-need'), msg = document.getElementById('f-msg');
+      if (cat.value && need && +cat.value < need.options.length) need.selectedIndex = +cat.value;
+      var line = '算量结果：面积 ' + last.area + '㎡，卷宽 ' + last.w + 'm，损耗 ' + last.ls + '%，建议采购 ' + last.buy + '㎡，预计 ' + last.rolls + ' 卷（按 20m/卷），胶水约 ' + last.glueKg + 'kg。';
+      if (msg) {
+        var rest = msg.value.replace(/^算量结果：[^\n]*\n?/, '');
+        msg.value = line + (rest ? '\n' + rest : '');
+      }
+      location.hash = '#contact';
+      setTimeout(function () { var n = document.getElementById('f-name'); if (n) n.focus({ preventScroll: true }); }, 650);
+    });
+    calc();
   })();
 </script>
 </body>
